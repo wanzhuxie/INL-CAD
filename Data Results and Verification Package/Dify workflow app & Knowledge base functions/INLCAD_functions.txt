@@ -1,0 +1,504 @@
+Function Description: Calculate the length of wire harness / cable based on node reference
+Input: {
+"Function": "CalculateWireLengthByNode",
+"NodeReference": "", // Required @Node Name/CurrentSelected node/RootNode
+"OutputFormat": "" // Optional @Text/Dictionary, default value is Text
+}
+
+Function Description: Count the number of connectors
+Input: {
+"Function": "CountConnectors",
+"CountNodeRange": "" // Optional @Node Name/CurrentSelected node/RootNode, default value is RootNode
+}
+
+Function Description: Set wire harness / cableattributes/Properties (Diameter, color, slack, segregation...)
+Input: {
+"Function": "SetWireHarnessAttributes",
+"WireHarnessName": "", // Required @Name of the wire harness / cable whose properties need to be modified, can also be the currently selected object
+"KeyValuePairs": "" // Required @Set of attribute names and corresponding values to be modified. For example, to set 3 properties, the format is "Property1:Value1;Property2:Value2;Property3:Value3"
+}
+
+Function Description: Get the Attributes/properties of wire harness / cable(Diameter, color, slack, segregation¡­)
+Input: {
+"Function": "GetWireHarnessAttributes",
+"WireHarnessName": "", // Required @Name of the wire harness / cablewhose properties need to be obtained, can also be the currently selected object
+"PropertyNames": "All" // Optional @Set of attribute names. For example, to get 3 properties, the format is "Property1;Property2;Property3". It can also be "All", in which case all its properties are obtained
+}
+
+Function Description: Show or hide the center line of wire harness
+Input: {
+"Function": "ShowOrHideWireCenterLine",
+"WireNameList": "", // Required @Set of wire harnesses to be operated. For example, to set 3 wire harnesses, the format is "WireHarness1;WireHarness2;WireHarness3". It can also be the currently selected wire harness / cable or "All" (all wire harnesses)
+"IsDisplayed": true // Required @true for display, false for hide
+}
+
+Function Description: Recommend wire routing and create main wire harness / cableaccording to points
+Input: {
+"Function": "RecommendWireRoutingByPointCloud",
+"GeometricSet": "", // Required @Name of the geometric set where the points is located, can also be the currently selected object
+"StartPointName": "", // Required @Name or coor of the start point of the wire harness
+"EndPointName": "", // Required @Name of the end point of the wire harness
+"WireHarnessDiameter": 10 // Optional @Diameter value of the main wire harness, default is 10
+}
+
+Function Description: Count protective sleeve information
+Input: {
+"Function": "CountProtectiveSleeves",
+"CountNodeName": "" // Optional @Node Name/CurrentSelected node/RootNode, default value is RootNode
+}
+
+Function Description: Replace connector with a new one
+Input: {
+"Function": "ReplaceConnector",
+"OldConnector": "", // Required @Instance name of the connector to be replaced
+"NewConnector": "" // Required @Standard model of the new connector
+}
+
+Function Description: Create electrical connection points on electrical equipment (connectors, tail accessories, clamps, etc.)
+Input: {
+"Function": "CreateElecConnectionPoint",
+"ConnectorName": "", // Required @Connector name
+"AxisSystemName": "", // Required @Name of the input axis system
+"ConnectionPointType": "", // Required @Type of electrical connection point to be created, 1:Wire harness / cableConnection Point; 2:Connector Connection Point; 3:Device Connection Point(Cavity)
+"ConnectionPointName": "" // Optional @Name of the new connection point
+}
+
+Function Description: Add layout points to the wire harness / cableto change its layout
+Input: {
+"Function": "AddLayoutPointToWireHarness",
+"WireHarnessName": "", // Required @Wire harness / cableto add layout points to, can also be the currently selected model
+"PointList": "" // Required @Names of existing points, or X/Y/Z coordinates of non-existent points, e.g., "Point1;Point2;(1.5,3.0,5.0)"
+}
+
+Function Description: List all standard protective sleeves
+Input: {
+"Function": "ListAllStandardProtectiveSleeves",
+"NodeName": "" // Optional @Count the protective sleeves under the node (referring to their names here); can also be the CurrentSelected node or RootNode
+}
+
+Function Description: Add one or more protective sleeves to the wire harness
+Input: {
+"Function": "AddProtectiveSleeve",
+"ProcessNode": "", // Required @Wire harness / cableor the part to which the wire harness / cablebelongs, can also be the CurrentSelected node or RootNode
+"ProtectiveSpecification": "" // Required @Specification of the standard protective sleeve: only select one or more from the following letter codes: FST (Waterproof Sleeve), FBT (Waveproof Sleeve), RSG (Heat Shrink Tube)
+}
+
+Function Description: Create electrical wire harness / cablebetween two connectors
+input: {
+"Function": "CreateBranchBetweenConnectors",
+"ConnectorInsTitle1": "", //Required @Instance title of the 1st connector. it can also be the CurrentSelected
+"ConnectorInsTitle2": "", //Required @Instance title of the 2nd connector. it can also be the CurrentSelected
+"BundleTitle": "" //Optional @Reference title of the electrical bundle
+}
+
+Function Description: Set Wire Harness(Branch Segment...)Color. Mainly aimed at inputting only one color.
+input: {
+"Function": "SetWireHarnessColor",
+"Object": "", //Required @electrical harness / cableObject title for setting color
+"R": 0, //Optional @R value(0-255)
+"G": 0, //Optional @G value(0-255)
+"B": 0 //Optional @B value(0-255)
+}
+
+Function Description: Set Wire Harness(Branch Segment...)with different colors. Mainly aimed at inputting different colors. 
+input: {
+"Function": "SetWireHarnessWithDifferentColors",
+"Object": "", //Required @ The electrical harness / cableobject names for setting colors.Use ";" to connect multi ones. It's value can be "CurrentSelected".
+"Colors": "" //Required @ The colors for setting. Same color for internal use; Used between different colors;; such as "R:100;G:20;B:30;;R:50;G:40;B:60;;...".
+}
+
+Function Description: Set Wire Harness(Branch Segment...)Diameter
+input: {
+"Function": "SetWireHarnessDiameter",
+"Object": "", //Required @electrical harness / cableObject title for setting diameter
+"Diameter": 0.0 //Required @Diameter mm
+}
+
+Function Description: Connect the connector to the main harness / cablenetwork
+input: {
+"Function": "ConnectConnectorsToRoutingNetwork",
+"Connectors": "" //Required @Instance titles of the Connectors. use ";" to separate multi ones, such as "A1;A2;B1".It can also be "All": all connectors in the CAD session, and "CurrentSelected": current selected connectors in the CAD session.
+}
+
+Function Description: Insert new connectors by input lines
+input: {
+"Function": "InsertNewConnectorsByLine",
+"Lines": "", //Required @ The electrical harness / cableline object names. Use ";" to connect multi ones. It also can be "CurrentSelected":current selected lines in the CAD session.
+"PartNumber": "" //Required @ The part number of the connector to add. such as "JPE-DHF5".
+}
+
+Function Description: Create wire harness / cablebranch by routing points
+input: {
+"Function": "CreateBranchByRoutingPoints",
+"Points": "", //Required @ The input points to create harness / cablebranch.Use ";" to connect multi ones. It also can be "CurrentSelected":current selected points in the CAD session.
+"Diameter": 6.0 //Optional @ The diameter(mm) of the new harness / cablebranch.
+}
+
+Function Description: Create parameters attached to a feature or geometric set
+Input: {
+"Function": "CreateParameter",
+"ParamName": "", // Required @Name of the new parameter
+"ParamValue": "", // Required @Parameter value, numeric values are also expressed as strings
+"ParentName": "" // Required @Name of the parent parameter set or feature, can also be the currently selected object
+}
+
+Function Description: Get all parameters belonging to a feature
+Input: {
+"Function": "GetAllParametersOfFeature",
+"FeatureName": "" // Required @Name of the feature, can be the currently selected feature
+}
+
+Function Description: Move the point to a new position according to the new XYZ coordinate values
+Input: {
+"Function": "ModifyPointTo",
+"PointName": "", // Required @Name of the point whose coordinates need to be modified, can also be the currently selected point
+"NewX": 0.0, // Required @New X-axis coordinate of the point
+"NewY": 0.0, // Required @New Y-axis coordinate of the point
+"NewZ": 0.0 // Required @New Z-axis coordinate of the point
+}
+
+Function Description: Move the point to a new position according to the XYZ offset values
+Input: {
+"Function": "ModifyPointBy",
+"PointName": "", // Required @Name of the point whose coordinates need to be modified, can also be the currently selected point
+"XOffset": 0.0, // Required @X-axis coordinate offset of the point in mm. At least one of XYZ shall not be 0
+"YOffset": 0.0, // Required @Y-axis coordinate offset of the point in mm. At least one of XYZ shall not be 0
+"ZOffset": 0.0 // Required @Z-axis coordinate offset of the point in mm. At least one of XYZ shall not be 0
+}
+
+Function Description: Create geometric set
+Input: {
+"Function": "CreateGeometricSet",
+"GeometricSetName": "", // Required @Name of the new geometric set
+"ParentNodeName": "" // Optional @Name of the parent geometric set to which it belongs. It can also be the currently selected geometric set
+}
+
+Function Description: Get all point, line and surface elements from the geometric set
+Input: {
+"Function": "GetElementsFromSet",
+"SetName": "", // Required @Geometric set name, can be the CurrentSelected node
+"ElemType": 0 // Optional @Type of elements to get, 0: get all three types of points, lines and surfaces; 1: get only points; 2: get only lines; 3: get only surfaces, default is 0
+}
+
+Function Description: Calculate the distance between elements, the input is any combination of two objects: point, line and surface
+Input: {
+"Function": "CalculateDistanceBetweenElements",
+"Element1": "", // Required @Name of the first feature element, can be the currently selected one
+"Element2": "", // Required @Name of the second feature element, can be the currently selected one
+"PartOfElement1": "", // Optional @Name of the part where Element1 is located, if not set, default is the currently active node
+"PartOfElement2": "" // Optional @Name of the part where Element2 is located, if not set, default is the currently active node
+}
+
+Function Description: Rename the child elements under the geometric set
+Input: {
+"Function": "RenameElementChildren",
+"SetName": "", // Required @Unique identifier of the parent node/geometric set
+"NamePrefix": "", // Required @Unified prefix for renaming
+"StartNumber": 1, // Optional @Starting value of the number, default value is 1
+"IsRecursive": true // Optional @Whether to get all children recursively, default is true
+}
+
+Function Description: Create parameter association formulas. Use a1 for the first parameter, a2 for the second parameter..., b for the target parameter.
+Input: {
+"Function": "CreateFormula",
+"InputParamNames": "", // Required @Input parameters, e.g., in g=x+2y, there are 2 input parameters x and y
+"TargetParamName": "", // Required @Target parameter, e.g., g in g=x+2y
+"FormulaExpression": "" // Required @ For example, if derived g=x+2y from the demand, the formula expression is b=a1+2*a2
+}
+
+Function Description: Expose the parameters controlling the feature and attach them directly under the feature
+Input: {
+"Function": "ExposeParameter",
+"FeatureName": "" // Required @Feature name, multiple are supported, e.g., "Point1;Point2", can also be the currently selected feature
+}
+
+Function Description: Create an axis system according to the input point and direction
+Input: {
+"Function": "CreateStandardAxisSystem",
+"OriginPoint": "", // Required @Origin name or XYZ coordinates of the axis system, e.g., "Point1;Point2;(1.5,3.0,5.0)", can also be the currently selected point
+"XDirection": "", // Required @Direction vector of the X axis,such as(1.5,3.0,5.0)
+"YDirection": "", // Required @Direction vector of the Y axis,such as(1,3,2)
+"AxisName": "" // Optional @Name of the new axis system
+}
+
+Function Description: Create a hole on an existing solid
+Input: {
+"Function": "CreateHole",
+"HoleDatum": "", // Required @Hole positioning point name or XYZ coordinates, e.g., "Point1;Point2;(1.5,3.0,5.0)", can also be the currently selected point
+"HoleDiameter": 0.0, // Required @Diameter value of the hole
+"HoleDepth": 0.0 // Optional @If not set or set as 0, it is a through hole
+}
+
+Function Description: Create solid sphere
+Input: {
+"Function": "CreateSolidSphere",
+"CenterPoint": "", // Required @Sphere center name or XYZ coordinates, e.g., "Point1" or "(1.5,3.0,5.0)", can also be the currently selected point
+"Radius": 0.0, // Required @Radius value of the sphere
+"SphereName": "", // Optional @Name of the new created sphere
+"ParentGeometricSet": "" // Optional @Name of the parent geometric set to which it belongs
+}
+
+Function Description: Create spherical surface
+Input: {
+"Function": "CreateSurfaceSphere",
+"CenterPoint": "", // Required @Sphere center point name or XYZ coordinates, e.g., "Point1" or "(1.5,3.0,5.0)", can also be the currently selected point
+"Radius": 0.0, // Required @Radius value of the sphere
+"SphereName": "", // Optional @Name of the new created sphere
+"ParentGeometricSet": "" // Optional @Name of the parent geometric set to which it belongs
+}
+
+Function Description: Create a fillet at the position of the currently selected edges by the mouse
+Input: {
+"Function": "CreateFillet",
+"Value": 0.0, // Required @Fillet radius
+"Edges": "" // Optional @Names of the edges, default are the currently selected.
+}
+
+Function Description: fit a straight line by a group of points in the geometric set
+Input: {
+"Function": "FitLineByPoints",
+"GeometricSet": "", // Required @Name of the geometric set where the points are located, can also be the CurrentSelected node
+"LineName": "" // Optional @Name of the fitted straight line
+}
+
+Function Description: Fit a plane by a group of points in the geometric set
+Input: {
+"Function": "FitPlaneByPoints",
+"GeometricSet": "", // Required @Name of the geometric set where the points are located, can also be the CurrentSelected node
+"PlaneName": "" // Optional @Name of the fitted plane
+}
+
+Function Description: Create an offset plane according to an existing plane
+Input: {
+"Function": "CreateOffsetPlane",
+"ReferencePlane": "", // Required @Reference plane for offset
+"OffsetDistance": 0.0, // Required @Offset distance in mm
+"PartName": "", // Optional @Name of the part where the reference plane is located, can be left blank (the currently active part in this case)
+"ParentSetName": "" // Optional @Name of the parent geometric set to which the new plane belongs
+}
+
+Function Description: Create a plane passing through three points
+Input: {
+"Function": "CreatePlaneBy3Points",
+"PassingPoints": "", // Required @Names or coordinates of three points through which the plane passes, connected by ;, e.g., "Point1;(0,0,0);CenterPoint", can also be the currently selected points
+"ParentSetName": "" // Optional @Name of the parent geometric set to which the new plane belongs
+}
+
+Function Description: Extract new features according to the currently selected object (point, line, surface)
+Input: {
+"Function": "ExtractFeature",
+"TargetGeometricSet": "" // Optional @The name of set where the extracted elements are to be placed. It can not be CurrentSelected
+}
+
+Function Description: Create a cylinder or cylindrical surface
+Input: {
+"Function": "CreateCylinder",
+"BottomCenterPoint": "", // Required @Bottom center point name,e.g., "Point1"; or XYZ coordinates, e.g.,"(1.5,3.0,5.0)"; it can also be the currently selected point
+"AxisDirection": "", // Required @Axis direction of the cylinder, e.g.,"(0,0,1)"; or name of an existing line, e.g.,"Line"; it can also be the currently selected line
+"Radius": 0.0, // Required @Radius value of the cylinder, mm
+"Height": 0.0, // Required @Height value of the cylinder, mm
+"CylinderName": "", // Optional @Name of the cylinder
+"IsSurface": false, // Optional @true:Surface; false:Solid, default is Solid
+"ParentSetName": "" // Optional @Name of the parent geometric set to which it belongs
+}
+
+Function Description: Create an extruded cut according to the sketch or frame contour to cut off a part of the existing solid
+Input: {
+"Function": "CreateExtrudedCut",
+"ContourName": "", // Required @Unique identifier of the contour used for cutting, it can also be the currently selected feature
+"ExtrusionDirection": "", // Optional @Three coordinates in text form, e.g., (1,0,0); can be left blank, default is perpendicular to the plane where the contour is located
+"TwoWayExtrusion": false, // Optional @Whether to perform extruded cut in the opposite direction, default false
+"CutDepth": 9999, // Optional @Depth value of the extruded cut, default is through cut
+"TargetSolidName": "" // Optional @Target solid name, default is the currently active solid
+}
+
+Function Description: Create an extruded surface or solid according to the sketch or frame contour
+Input: {
+"Function": "CreateExtrusion",
+"ContourName": "", // Required @Unique identifier of the contour used for extrusion
+"ExtrusionDirection": "", // Optional @Three coordinates in text form, e.g., (1,0,0), can be left blank, default is perpendicular to the plane where the contour is located
+"ExtrusionDepth": 0.0, // Required @Depth value of the extrusion
+"TwoWayExtrusion": false, // Optional @Whether to extrude in the opposite direction, default false
+"ParentSetName": "", // Optional @Unique identifier of the parent geometric set to which it belongs
+"IsSolid": false // Optional @true:Solid; false:Surface, default is Surface
+}
+
+Function Description: Extract point cloud from the model
+Input: {
+"Function": "ExtractPointCloud",
+"TargetModel": "", // Required @Target solid/surface and other features or a part, can also be the CurrentSelected node or RootNode
+"PointCloudDensity": 2 // Optional @1:High/2:Medium/3:Low, default value is Medium
+}
+
+Function Description: Create a multi-section solid from multiple contours (multi-section is also called "Lofting" or "Variable Section")
+Input: {
+"Function": "CreateMultiSectionSolid",
+"SectionNames": "", // Required @Set of multiple section contours, connected by ;. Can also be the currently selected features
+"TargetSolid": "" // Optional @Location where the created feature is to be placed
+}
+
+Function Description: Create a multi-section surface from multiple contours (multi-section is also called "Lofting" or "Variable Section")
+Input: {
+"Function": "CreateMultiSectionSurface",
+"SectionNames": "", // Required @Set of multiple section contours, connected by ;. Can also be the currently selected features
+"TargetGeometricSet": "" // Optional @Location where the created feature is to be placed
+}
+
+Function Description: Create intersection result of elements
+Input: {
+"Function": "CreateIntersection",
+"Element1": "", // Required @Geometric element 1 to be intersected, Can also be the currently selected features
+"Element2": "", // Required @Geometric element 2 to be intersected, Can also be the currently selected features
+"ResultName": "", // Optional @Name of the result
+"ParentSetName": "" // Optional @Unique identifier of the parent geometric set to which it belongs
+}
+
+Function Description: Create a new point by XYZ coordinate
+input: {
+"Function": "CreatePointXYZ",
+"X": 0.0, // Required @X-axis coordinate of the point
+"Y": 0.0, // Required @Y-axis coordinate of the point
+"Z": 0.0, // Required @Z-axis coordinate of the point
+"FatherName": "", //Optional @The point's father name
+"PointName": "" //Optional @Name of the new created point
+}
+
+Function Description: Create a line by two points
+input: {
+"Function": "CreateLinePointPoint",
+"Point1Name": "", //Required @The name of the 1st point,It also can be "CurrentSelected"
+"Point2Name": "" //Required @The name of the 2nd point,It also can be "CurrentSelected"
+}
+
+Function Description: Create a solid box
+input: {
+"Function": "CreateSolidBox",
+"CenterPoint": "", // Required @center name or XYZ coordinates, e.g., "Point1" or "(1.5,3.0,5.0)", can also be the currently selected point
+"Length": 10.0, //Required @Box Length
+"Width": 10.0, //Required @Box Width
+"Height": 10.0 //Required @Box Height
+}
+
+Function Description: Get Attributes/properties of the reference object
+Input: {
+"Function": "GetAttrOfReference",
+"ReferenceName": "", // Required @Name of the reference object, can also be the selected node
+"AttrNames": "" // Required @Set of attribute names. For example, to get 3 properties, the format is "Property1;Property2;Property3". It can also be "All", in which case all its properties are obtained
+}
+
+Function Description: Get Attributes/properties of the instance object
+Input: {
+"Function": "GetAttrOfInstance",
+"InstanceName": "", // Required @Name of the instance object, can also be the selected node
+"AttrNames": "" // Required @Set of attribute names. For example, to get 3 properties, the format is "Property1;Property2;Property3". It can also be "All", in which case all its properties are obtained
+}
+
+Function Description: Search objects in the database according to attributes/Property. Supported attributes: Name, Version, Description, and other custom attributes, etc. Supports wildcards but not case comparison
+Input: {
+"Function": "SearchObjectsFromDatabase",
+"PropertyKeyValuePairs": "" // Required @For example, to search by Name ABC and Version A.1, the format is "Name:ABC;Version:A.1"
+}
+
+Function Description: Attach(Aggregate mount...) a part or assembly to the specified node
+Input: {
+"Function": "AggregatePart",
+"ParentName": "", // Required @Parent object to be attached to
+"PartRefName": "", // Required @Reference Name of the child part to be attached
+"PartInsName": "" // Optional @Instance name of the child part after attachment
+}
+
+Function Description: Create projection drawing view of a model/node
+Input: {
+"Function": "CreateProjectionView",
+"ProjectionNodeName": "", // Required @Name of the model to be projected, can also be the selected node or RootNode
+"ProjectionDirection": "" // Required @Projection direction, which can be X+, X-, Y+, Y-, Z+, Z-, etc., or the currently selected projection plane
+}
+
+Function Description: Move the part to align the axis system /coordinate system of the moving object with that of the fixed object. Note that the moving object and the fixed object cannot be the same
+Input: {
+"Function": "AlignCoordinateSystem",
+"MovingPart": "", // Required @Instance name of the moving object
+"MovingAxis": "", // Required @Axis/coordinate system name of the moving object
+"TargetObject": "", // Required @Instance name of the Target object
+"TargetAxis": "" // Required @Axis/coordinate system name of the Target object
+}
+
+Function Description: Move the part/assembly model a certain distance in a certain direction, at least one of XYZ shall not be 0
+Input: {
+"Function": "MoveModelBy",
+"PartInstanceName": "", // Required @Instance name of the object to be moved
+"X": 0.0, // Optional @Moving distance along X
+"Y": 0.0, // Optional @Moving distance along Y
+"Z": 0.0 // Optional @Moving distance along Z
+}
+
+Function Description: Move the part/assembly model to a specific position
+Input: {
+"Function": "MoveModelTo",
+"PartInstanceName": "", // Required @Instance name of the model to be moved
+"X": 0.0, // Required @Target position coordinate along X
+"Y": 0.0, // Required @Target position coordinate along Y
+"Z": 0.0 // Required @Target position coordinate along Z
+}
+
+Function Description: Rotate the model around an axis in a certain direction
+Input: {
+"Function": "RotateModel",
+"PartInstanceName": "", // Required @Instance name of the object to be rotated
+"RotationAxis": "", // Required @Rotation axis, which can be X+, X-, Y+, Y-, Z+, Z-, etc., or a custom direction in text form, e.g., (1,1,1)
+"RotationAngle": 0.0 // Required @Rotation angle (not radian)
+}
+
+Function Description: Get all children of an assembly (children include parts and sub-assemblies)
+Input: {
+"Function": "GetAllChildren",
+"AssemblyReferenceName": "", // Required @Reference name of the assembly, can be the selected node or RootNode
+"IsRecursive": true // Optional @Whether to get recursively, if not recursive, only direct children are obtained, otherwise all children are obtained, default value is true
+}
+
+Function Description: Get all parent Occurrences of a part or assembly (i.e., get its path)
+Input: {
+"Function": "GetAllParents",
+"CurrentNodeName": "" // Required @Node to get the parent, can be the CurrentSelected node
+}
+
+Function Description: Rename the children part under an assembly
+Input: {
+"Function": "RenamePartChildren",
+"ParentName": "", // Required @Parent node name, can be the currently selected one
+"NamePrefix": "", // Required @Unified prefix for renaming
+"StartNumber": 1, // Optional @Starting value of the number, default value is 1
+"IsRecursive": true // Optional @Whether to get all children recursively, default is true
+}
+
+Function Description: Switch the display style of the model in the window
+Input: {
+"Function": "ChangeDisplayType",
+"DisplayType": 0, // Required @0: Solid Display; 1: Wireframe Display
+"IsShowEdge": 1, // Required @1: Show edges; 0: Do not show edges
+"IsShowHiddenLine": 0 // Required @0: Do not show hidden lines; 1: Show hidden lines (only valid in wireframe display)
+}
+
+Function Description: There are multiple parts attached to the assembly, perform balloon annotation for the parts
+Input: {
+"Function": "AnnotateBalloon",
+"AssemblyName": "", // Required @Name of the parent assembly of the parts, can also be the CurrentSelected node or RootNode
+"IsRecursive": true, // Optional @Whether to get all parts recursively, default is recursive
+"StartNumber": 1 // Optional @Starting integer number, default value is 1
+}
+
+Function Description: Add a new part to an exist product, which is its father
+input: {
+"Function": "AddNewPart",
+"Father": "", //Required @Reference title of the parent product
+"ReferenceName": "", //Optional @Reference title of the new part
+"InstanceName": "" //Optional @Instance title of the new part
+}
+
+Function Description: Add a new product to an exist product, which is its father
+input: {
+"Function": "AddNewProduct",
+"Father": "", //Required @Reference title of the parent product
+"ReferenceName": "", //Optional @Reference title of the new product
+"InstanceName": "" //Optional @Instance title of the new product
+}

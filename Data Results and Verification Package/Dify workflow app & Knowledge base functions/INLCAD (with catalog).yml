@@ -1,0 +1,769 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: INLCAD (with catalog)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.20@83977f8cbc6ccd4a47c3f8a72c454bc42102b20d5b575a2b124d3ebfe92bb226
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: Hello, I'm INL-CAD, please tell me your modelling requirements
+      now.
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: answer
+      id: 1764340115656-source-answer-target
+      selected: false
+      source: '1764340115656'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1764212613353-source-1764381918581-target
+      selected: false
+      source: '1764212613353'
+      sourceHandle: source
+      target: '1764381918581'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1764381918581-false-1764340115656-target
+      source: '1764381918581'
+      sourceHandle: 'false'
+      target: '1764340115656'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1764381918581-7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e-1766111005263-target
+      source: '1764381918581'
+      sourceHandle: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+      target: '1766111005263'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1764381918581-true-1764381942987-target
+      source: '1764381918581'
+      sourceHandle: 'true'
+      target: '1764381942987'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1764059660783-source-1764212613353-target
+      source: '1764059660783'
+      sourceHandle: source
+      target: '1764212613353'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - hide: true
+          label: userip
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: userip
+      height: 89
+      id: '1764059660783'
+      position:
+        x: 1344.3289655588462
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1344.3289655588462
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764340115656.body#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 104
+      id: answer
+      position:
+        x: 2645.2924464338566
+        y: 424.9768357865659
+      positionAbsolute:
+        x: 2645.2924464338566
+        y: 424.9768357865659
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 20
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 5fe48d33-6adb-4a30-9b26-3a2f7918dc3a
+          role: system
+          text: "You are the mediator for converting natural language into CAD commands,\
+            \ responsible for extracting information from {{#sys.query#}} and matching\
+            \ it to the corresponding functions in [All functions are as follows].\
+            \ Output only JSON or warning prompts:\nThe model objects typically include\
+            \ parts, assemblies, features, parameters, currently selected nodes, currently\
+            \ selected models, root nodes, etc. If the user does not specify the type\
+            \ of an object, display a warning prompt starting with \"##Warning##\"\
+            \ to require the user to explicitly input the object category. If no matches\
+            \ are found, show a \"##Warning##\" prompt indicating temporary unsupported\
+            \ status. If a match is found, lock the JSON structure (do not modify\
+            \ function names or property names in the JSON). If the currently matched\
+            \ function differs from the previous one, do not infer through contextual\
+            \ references;\nExtract the values corresponding to the JSON elements from\
+            \ {{#sys.query#}}\n2.1.  For input parameters related to model classes,\
+            \ map terms such as \"selected xxx,\" \"current xxx,\" \"current node,\"\
+            \ and \"selected\" to \"CurrentSelected\" as user-specified model inputs.\n\
+            2.2.  For numerical parameters, extract the digits, excluding units (these\
+            \ values must be valid, such as non-negative diameters and RGB values\
+            \ within the range [0-255]. If irregular, display a warning starting with\
+            \ \"##Warning##\").\n2.3.  For optional parameters, leave them blank if\
+            \ the user does not mention them; for mandatory parameters, display a\
+            \ warning message starting with \"##Warning##\" if the user does not specify\
+            \ a value;\n3. If there are no warnings, output pure JSON.\n4. Wire Harness\
+            \ is the general term for electrical wiring harnesses and should not be\
+            \ interpreted as input.\n\n==========[All functions are as follows]==========\n\
+            Function Description: Calculate the length of wire harness / cable based\
+            \ on node reference\nInput: {\n\"Function\": \"CalculateWireLengthByNode\"\
+            ,\n\"NodeReference\": \"\", // Required @Node Name/CurrentSelected node/RootNode\n\
+            \"OutputFormat\": \"\" // Optional @Text/Dictionary, default value is\
+            \ Text\n}\n\nFunction Description: Count the number of connectors\nInput:\
+            \ {\n\"Function\": \"CountConnectors\",\n\"CountNodeRange\": \"\" // Optional\
+            \ @Node Name/CurrentSelected node/RootNode, default value is RootNode\n\
+            }\n\nFunction Description: Set wire harness / cableattributes/Properties\
+            \ (Diameter, color, slack, segregation...)\nInput: {\n\"Function\": \"\
+            SetWireHarnessAttributes\",\n\"WireHarnessName\": \"\", // Required @Name\
+            \ of the wire harness / cable whose properties need to be modified, can\
+            \ also be the currently selected object\n\"KeyValuePairs\": \"\" // Required\
+            \ @Set of attribute names and corresponding values to be modified. For\
+            \ example, to set 3 properties, the format is \"Property1:Value1;Property2:Value2;Property3:Value3\"\
+            \n}\n\nFunction Description: Get the Attributes/properties of wire harness\
+            \ / cable(Diameter, color, slack, segregation…)\nInput: {\n\"Function\"\
+            : \"GetWireHarnessAttributes\",\n\"WireHarnessName\": \"\", // Required\
+            \ @Name of the wire harness / cablewhose properties need to be obtained,\
+            \ can also be the currently selected object\n\"PropertyNames\": \"All\"\
+            \ // Optional @Set of attribute names. For example, to get 3 properties,\
+            \ the format is \"Property1;Property2;Property3\". It can also be \"All\"\
+            , in which case all its properties are obtained\n}\n\nFunction Description:\
+            \ Show or hide the center line of wire harness\nInput: {\n\"Function\"\
+            : \"ShowOrHideWireCenterLine\",\n\"WireNameList\": \"\", // Required @Set\
+            \ of wire harnesses to be operated. For example, to set 3 wire harnesses,\
+            \ the format is \"WireHarness1;WireHarness2;WireHarness3\". It can also\
+            \ be the currently selected wire harness / cable or \"All\" (all wire\
+            \ harnesses)\n\"IsDisplayed\": true // Required @true for display, false\
+            \ for hide\n}\n\nFunction Description: Recommend wire routing and create\
+            \ main wire harness / cableaccording to points\nInput: {\n\"Function\"\
+            : \"RecommendWireRoutingByPointCloud\",\n\"GeometricSet\": \"\", // Required\
+            \ @Name of the geometric set where the points is located, can also be\
+            \ the currently selected object\n\"StartPointName\": \"\", // Required\
+            \ @Name or coor of the start point of the wire harness\n\"EndPointName\"\
+            : \"\", // Required @Name of the end point of the wire harness\n\"WireHarnessDiameter\"\
+            : 10 // Optional @Diameter value of the main wire harness, default is\
+            \ 10\n}\n\nFunction Description: Count protective sleeve information\n\
+            Input: {\n\"Function\": \"CountProtectiveSleeves\",\n\"CountNodeName\"\
+            : \"\" // Optional @Node Name/CurrentSelected node/RootNode, default value\
+            \ is RootNode\n}\n\nFunction Description: Replace connector with a new\
+            \ one\nInput: {\n\"Function\": \"ReplaceConnector\",\n\"OldConnector\"\
+            : \"\", // Required @Instance name of the connector to be replaced\n\"\
+            NewConnector\": \"\" // Required @Standard model of the new connector\n\
+            }\n\nFunction Description: Create electrical connection points on electrical\
+            \ equipment (connectors, tail accessories, clamps, etc.)\nInput: {\n\"\
+            Function\": \"CreateElecConnectionPoint\",\n\"ConnectorName\": \"\", //\
+            \ Required @Connector name\n\"AxisSystemName\": \"\", // Required @Name\
+            \ of the input axis system\n\"ConnectionPointType\": \"\", // Required\
+            \ @Type of electrical connection point to be created, 1:Wire harness /\
+            \ cableConnection Point; 2:Connector Connection Point; 3:Device Connection\
+            \ Point(Cavity)\n\"ConnectionPointName\": \"\" // Optional @Name of the\
+            \ new connection point\n}\n\nFunction Description: Add layout points to\
+            \ the wire harness / cableto change its layout\nInput: {\n\"Function\"\
+            : \"AddLayoutPointToWireHarness\",\n\"WireHarnessName\": \"\", // Required\
+            \ @Wire harness / cableto add layout points to, can also be the currently\
+            \ selected model\n\"PointList\": \"\" // Required @Names of existing points,\
+            \ or X/Y/Z coordinates of non-existent points, e.g., \"Point1;Point2;(1.5,3.0,5.0)\"\
+            \n}\n\nFunction Description: List all standard protective sleeves\nInput:\
+            \ {\n\"Function\": \"ListAllStandardProtectiveSleeves\",\n\"NodeName\"\
+            : \"\" // Optional @Count the protective sleeves under the node (referring\
+            \ to their names here); can also be the CurrentSelected node or RootNode\n\
+            }\n\nFunction Description: Add one or more protective sleeves to the wire\
+            \ harness\nInput: {\n\"Function\": \"AddProtectiveSleeve\",\n\"ProcessNode\"\
+            : \"\", // Required @Wire harness / cableor the part to which the wire\
+            \ harness / cablebelongs, can also be the CurrentSelected node or RootNode\n\
+            \"ProtectiveSpecification\": \"\" // Required @Specification of the standard\
+            \ protective sleeve: only select one or more from the following letter\
+            \ codes: FST (Waterproof Sleeve), FBT (Waveproof Sleeve), RSG (Heat Shrink\
+            \ Tube)\n}\n\nFunction Description: Create electrical wire harness / cablebetween\
+            \ two connectors\ninput: {\n\"Function\": \"CreateBranchBetweenConnectors\"\
+            ,\n\"ConnectorInsTitle1\": \"\", //Required @Instance title of the 1st\
+            \ connector. it can also be the CurrentSelected\n\"ConnectorInsTitle2\"\
+            : \"\", //Required @Instance title of the 2nd connector. it can also be\
+            \ the CurrentSelected\n\"BundleTitle\": \"\" //Optional @Reference title\
+            \ of the electrical bundle\n}\n\nFunction Description: Set Wire Harness(Branch\
+            \ Segment...)Color. Mainly aimed at inputting only one color.\ninput:\
+            \ {\n\"Function\": \"SetWireHarnessColor\",\n\"Object\": \"\", //Required\
+            \ @electrical harness / cableObject title for setting color\n\"R\": 0,\
+            \ //Optional @R value(0-255)\n\"G\": 0, //Optional @G value(0-255)\n\"\
+            B\": 0 //Optional @B value(0-255)\n}\n\nFunction Description: Set Wire\
+            \ Harness(Branch Segment...)with different colors. Mainly aimed at inputting\
+            \ different colors. \ninput: {\n\"Function\": \"SetWireHarnessWithDifferentColors\"\
+            ,\n\"Object\": \"\", //Required @ The electrical harness / cableobject\
+            \ names for setting colors.Use \";\" to connect multi ones. It's value\
+            \ can be \"CurrentSelected\".\n\"Colors\": \"\" //Required @ The colors\
+            \ for setting. Same color for internal use; Used between different colors;;\
+            \ such as \"R:100;G:20;B:30;;R:50;G:40;B:60;;...\".\n}\n\nFunction Description:\
+            \ Set Wire Harness(Branch Segment...)Diameter\ninput: {\n\"Function\"\
+            : \"SetWireHarnessDiameter\",\n\"Object\": \"\", //Required @electrical\
+            \ harness / cableObject title for setting diameter\n\"Diameter\": 0.0\
+            \ //Required @Diameter mm\n}\n\nFunction Description: Connect the connector\
+            \ to the main harness / cablenetwork\ninput: {\n\"Function\": \"ConnectConnectorsToRoutingNetwork\"\
+            ,\n\"Connectors\": \"\" //Required @Instance titles of the Connectors.\
+            \ use \";\" to separate multi ones, such as \"A1;A2;B1\".It can also be\
+            \ \"All\": all connectors in the CAD session, and \"CurrentSelected\"\
+            : current selected connectors in the CAD session.\n}\n\nFunction Description:\
+            \ Insert new connectors by input lines\ninput: {\n\"Function\": \"InsertNewConnectorsByLine\"\
+            ,\n\"Lines\": \"\", //Required @ The electrical harness / cableline object\
+            \ names. Use \";\" to connect multi ones. It also can be \"CurrentSelected\"\
+            :current selected lines in the CAD session.\n\"PartNumber\": \"\" //Required\
+            \ @ The part number of the connector to add. such as \"JPE-DHF5\".\n}\n\
+            \nFunction Description: Create wire harness / cablebranch by routing points\n\
+            input: {\n\"Function\": \"CreateBranchByRoutingPoints\",\n\"Points\":\
+            \ \"\", //Required @ The input points to create harness / cablebranch.Use\
+            \ \";\" to connect multi ones. It also can be \"CurrentSelected\":current\
+            \ selected points in the CAD session.\n\"Diameter\": 6.0 //Optional @\
+            \ The diameter(mm) of the new harness / cablebranch.\n}\n\nFunction Description:\
+            \ Create parameters attached to a feature or geometric set\nInput: {\n\
+            \"Function\": \"CreateParameter\",\n\"ParamName\": \"\", // Required @Name\
+            \ of the new parameter\n\"ParamValue\": \"\", // Required @Parameter value,\
+            \ numeric values are also expressed as strings\n\"ParentName\": \"\" //\
+            \ Required @Name of the parent parameter set or feature, can also be the\
+            \ currently selected object\n}\n\nFunction Description: Get all parameters\
+            \ belonging to a feature\nInput: {\n\"Function\": \"GetAllParametersOfFeature\"\
+            ,\n\"FeatureName\": \"\" // Required @Name of the feature, can be the\
+            \ currently selected feature\n}\n\nFunction Description: Move the point\
+            \ to a new position according to the new XYZ coordinate values\nInput:\
+            \ {\n\"Function\": \"ModifyPointTo\",\n\"PointName\": \"\", // Required\
+            \ @Name of the point whose coordinates need to be modified, can also be\
+            \ the currently selected point\n\"NewX\": 0.0, // Required @New X-axis\
+            \ coordinate of the point\n\"NewY\": 0.0, // Required @New Y-axis coordinate\
+            \ of the point\n\"NewZ\": 0.0 // Required @New Z-axis coordinate of the\
+            \ point\n}\n\nFunction Description: Move the point to a new position according\
+            \ to the XYZ offset values\nInput: {\n\"Function\": \"ModifyPointBy\"\
+            ,\n\"PointName\": \"\", // Required @Name of the point whose coordinates\
+            \ need to be modified, can also be the currently selected point\n\"XOffset\"\
+            : 0.0, // Required @X-axis coordinate offset of the point in mm. At least\
+            \ one of XYZ shall not be 0\n\"YOffset\": 0.0, // Required @Y-axis coordinate\
+            \ offset of the point in mm. At least one of XYZ shall not be 0\n\"ZOffset\"\
+            : 0.0 // Required @Z-axis coordinate offset of the point in mm. At least\
+            \ one of XYZ shall not be 0\n}\n\nFunction Description: Create geometric\
+            \ set\nInput: {\n\"Function\": \"CreateGeometricSet\",\n\"GeometricSetName\"\
+            : \"\", // Required @Name of the new geometric set\n\"ParentNodeName\"\
+            : \"\" // Optional @Name of the parent geometric set to which it belongs.\
+            \ It can also be the currently selected geometric set\n}\n\nFunction Description:\
+            \ Get all point, line and surface elements from the geometric set\nInput:\
+            \ {\n\"Function\": \"GetElementsFromSet\",\n\"SetName\": \"\", // Required\
+            \ @Geometric set name, can be the CurrentSelected node\n\"ElemType\":\
+            \ 0 // Optional @Type of elements to get, 0: get all three types of points,\
+            \ lines and surfaces; 1: get only points; 2: get only lines; 3: get only\
+            \ surfaces, default is 0\n}\n\nFunction Description: Calculate the distance\
+            \ between elements, the input is any combination of two objects: point,\
+            \ line and surface\nInput: {\n\"Function\": \"CalculateDistanceBetweenElements\"\
+            ,\n\"Element1\": \"\", // Required @Name of the first feature element,\
+            \ can be the currently selected one\n\"Element2\": \"\", // Required @Name\
+            \ of the second feature element, can be the currently selected one\n\"\
+            PartOfElement1\": \"\", // Optional @Name of the part where Element1 is\
+            \ located, if not set, default is the currently active node\n\"PartOfElement2\"\
+            : \"\" // Optional @Name of the part where Element2 is located, if not\
+            \ set, default is the currently active node\n}\n\nFunction Description:\
+            \ Rename the child elements under the geometric set\nInput: {\n\"Function\"\
+            : \"RenameElementChildren\",\n\"SetName\": \"\", // Required @Unique identifier\
+            \ of the parent node/geometric set\n\"NamePrefix\": \"\", // Required\
+            \ @Unified prefix for renaming\n\"StartNumber\": 1, // Optional @Starting\
+            \ value of the number, default value is 1\n\"IsRecursive\": true // Optional\
+            \ @Whether to get all children recursively, default is true\n}\n\nFunction\
+            \ Description: Create parameter association formulas. Use a1 for the first\
+            \ parameter, a2 for the second parameter..., b for the target parameter.\n\
+            Input: {\n\"Function\": \"CreateFormula\",\n\"InputParamNames\": \"\"\
+            , // Required @Input parameters, e.g., in g=x+2y, there are 2 input parameters\
+            \ x and y\n\"TargetParamName\": \"\", // Required @Target parameter, e.g.,\
+            \ g in g=x+2y\n\"FormulaExpression\": \"\" // Required @ For example,\
+            \ if derived g=x+2y from the demand, the formula expression is b=a1+2*a2\n\
+            }\n\nFunction Description: Expose the parameters controlling the feature\
+            \ and attach them directly under the feature\nInput: {\n\"Function\":\
+            \ \"ExposeParameter\",\n\"FeatureName\": \"\" // Required @Feature name,\
+            \ multiple are supported, e.g., \"Point1;Point2\", can also be the currently\
+            \ selected feature\n}\n\nFunction Description: Create an axis system according\
+            \ to the input point and direction\nInput: {\n\"Function\": \"CreateStandardAxisSystem\"\
+            ,\n\"OriginPoint\": \"\", // Required @Origin name or XYZ coordinates\
+            \ of the axis system, e.g., \"Point1;Point2;(1.5,3.0,5.0)\", can also\
+            \ be the currently selected point\n\"XDirection\": \"\", // Required @Direction\
+            \ vector of the X axis,such as(1.5,3.0,5.0)\n\"YDirection\": \"\", //\
+            \ Required @Direction vector of the Y axis,such as(1,3,2)\n\"AxisName\"\
+            : \"\" // Optional @Name of the new axis system\n}\n\nFunction Description:\
+            \ Create a hole on an existing solid\nInput: {\n\"Function\": \"CreateHole\"\
+            ,\n\"HoleDatum\": \"\", // Required @Hole positioning point name or XYZ\
+            \ coordinates, e.g., \"Point1;Point2;(1.5,3.0,5.0)\", can also be the\
+            \ currently selected point\n\"HoleDiameter\": 0.0, // Required @Diameter\
+            \ value of the hole\n\"HoleDepth\": 0.0 // Optional @If not set or set\
+            \ as 0, it is a through hole\n}\n\nFunction Description: Create solid\
+            \ sphere\nInput: {\n\"Function\": \"CreateSolidSphere\",\n\"CenterPoint\"\
+            : \"\", // Required @Sphere center name or XYZ coordinates, e.g., \"Point1\"\
+            \ or \"(1.5,3.0,5.0)\", can also be the currently selected point\n\"Radius\"\
+            : 0.0, // Required @Radius value of the sphere\n\"SphereName\": \"\",\
+            \ // Optional @Name of the new created sphere\n\"ParentGeometricSet\"\
+            : \"\" // Optional @Name of the parent geometric set to which it belongs\n\
+            }\n\nFunction Description: Create spherical surface\nInput: {\n\"Function\"\
+            : \"CreateSurfaceSphere\",\n\"CenterPoint\": \"\", // Required @Sphere\
+            \ center point name or XYZ coordinates, e.g., \"Point1\" or \"(1.5,3.0,5.0)\"\
+            , can also be the currently selected point\n\"Radius\": 0.0, // Required\
+            \ @Radius value of the sphere\n\"SphereName\": \"\", // Optional @Name\
+            \ of the new created sphere\n\"ParentGeometricSet\": \"\" // Optional\
+            \ @Name of the parent geometric set to which it belongs\n}\n\nFunction\
+            \ Description: Create a fillet at the position of the currently selected\
+            \ edges by the mouse\nInput: {\n\"Function\": \"CreateFillet\",\n\"Value\"\
+            : 0.0, // Required @Fillet radius\n\"Edges\": \"\" // Optional @Names\
+            \ of the edges, default are the currently selected.\n}\n\nFunction Description:\
+            \ fit a straight line by a group of points in the geometric set\nInput:\
+            \ {\n\"Function\": \"FitLineByPoints\",\n\"GeometricSet\": \"\", // Required\
+            \ @Name of the geometric set where the points are located, can also be\
+            \ the CurrentSelected node\n\"LineName\": \"\" // Optional @Name of the\
+            \ fitted straight line\n}\n\nFunction Description: Fit a plane by a group\
+            \ of points in the geometric set\nInput: {\n\"Function\": \"FitPlaneByPoints\"\
+            ,\n\"GeometricSet\": \"\", // Required @Name of the geometric set where\
+            \ the points are located, can also be the CurrentSelected node\n\"PlaneName\"\
+            : \"\" // Optional @Name of the fitted plane\n}\n\nFunction Description:\
+            \ Create an offset plane according to an existing plane\nInput: {\n\"\
+            Function\": \"CreateOffsetPlane\",\n\"ReferencePlane\": \"\", // Required\
+            \ @Reference plane for offset\n\"OffsetDistance\": 0.0, // Required @Offset\
+            \ distance in mm\n\"PartName\": \"\", // Optional @Name of the part where\
+            \ the reference plane is located, can be left blank (the currently active\
+            \ part in this case)\n\"ParentSetName\": \"\" // Optional @Name of the\
+            \ parent geometric set to which the new plane belongs\n}\n\nFunction Description:\
+            \ Create a plane passing through three points\nInput: {\n\"Function\"\
+            : \"CreatePlaneBy3Points\",\n\"PassingPoints\": \"\", // Required @Names\
+            \ or coordinates of three points through which the plane passes, connected\
+            \ by ;, e.g., \"Point1;(0,0,0);CenterPoint\", can also be the currently\
+            \ selected points\n\"ParentSetName\": \"\" // Optional @Name of the parent\
+            \ geometric set to which the new plane belongs\n}\n\nFunction Description:\
+            \ Extract new features according to the currently selected object (point,\
+            \ line, surface)\nInput: {\n\"Function\": \"ExtractFeature\",\n\"TargetGeometricSet\"\
+            : \"\" // Optional @The name of set where the extracted elements are to\
+            \ be placed. It can not be CurrentSelected\n}\n\nFunction Description:\
+            \ Create a cylinder or cylindrical surface\nInput: {\n\"Function\": \"\
+            CreateCylinder\",\n\"BottomCenterPoint\": \"\", // Required @Bottom center\
+            \ point name,e.g., \"Point1\"; or XYZ coordinates, e.g.,\"(1.5,3.0,5.0)\"\
+            ; it can also be the currently selected point\n\"AxisDirection\": \"\"\
+            , // Required @Axis direction of the cylinder, e.g.,\"(0,0,1)\"; or name\
+            \ of an existing line, e.g.,\"Line\"; it can also be the currently selected\
+            \ line\n\"Radius\": 0.0, // Required @Radius value of the cylinder, mm\n\
+            \"Height\": 0.0, // Required @Height value of the cylinder, mm\n\"CylinderName\"\
+            : \"\", // Optional @Name of the cylinder\n\"IsSurface\": false, // Optional\
+            \ @true:Surface; false:Solid, default is Solid\n\"ParentSetName\": \"\"\
+            \ // Optional @Name of the parent geometric set to which it belongs\n\
+            }\n\nFunction Description: Create an extruded cut according to the sketch\
+            \ or frame contour to cut off a part of the existing solid\nInput: {\n\
+            \"Function\": \"CreateExtrudedCut\",\n\"ContourName\": \"\", // Required\
+            \ @Unique identifier of the contour used for cutting, it can also be the\
+            \ currently selected feature\n\"ExtrusionDirection\": \"\", // Optional\
+            \ @Three coordinates in text form, e.g., (1,0,0); can be left blank, default\
+            \ is perpendicular to the plane where the contour is located\n\"TwoWayExtrusion\"\
+            : false, // Optional @Whether to perform extruded cut in the opposite\
+            \ direction, default false\n\"CutDepth\": 9999, // Optional @Depth value\
+            \ of the extruded cut, default is through cut\n\"TargetSolidName\": \"\
+            \" // Optional @Target solid name, default is the currently active solid\n\
+            }\n\nFunction Description: Create an extruded surface or solid according\
+            \ to the sketch or frame contour\nInput: {\n\"Function\": \"CreateExtrusion\"\
+            ,\n\"ContourName\": \"\", // Required @Unique identifier of the contour\
+            \ used for extrusion\n\"ExtrusionDirection\": \"\", // Optional @Three\
+            \ coordinates in text form, e.g., (1,0,0), can be left blank, default\
+            \ is perpendicular to the plane where the contour is located\n\"ExtrusionDepth\"\
+            : 0.0, // Required @Depth value of the extrusion\n\"TwoWayExtrusion\"\
+            : false, // Optional @Whether to extrude in the opposite direction, default\
+            \ false\n\"ParentSetName\": \"\", // Optional @Unique identifier of the\
+            \ parent geometric set to which it belongs\n\"IsSolid\": false // Optional\
+            \ @true:Solid; false:Surface, default is Surface\n}\n\nFunction Description:\
+            \ Extract point cloud from the model\nInput: {\n\"Function\": \"ExtractPointCloud\"\
+            ,\n\"TargetModel\": \"\", // Required @Target solid/surface and other\
+            \ features or a part, can also be the CurrentSelected node or RootNode\n\
+            \"PointCloudDensity\": 2 // Optional @1:High/2:Medium/3:Low, default value\
+            \ is Medium\n}\n\nFunction Description: Create a multi-section solid from\
+            \ multiple contours (multi-section is also called \"Lofting\" or \"Variable\
+            \ Section\")\nInput: {\n\"Function\": \"CreateMultiSectionSolid\",\n\"\
+            SectionNames\": \"\", // Required @Set of multiple section contours, connected\
+            \ by ;. Can also be the currently selected features\n\"TargetSolid\":\
+            \ \"\" // Optional @Location where the created feature is to be placed\n\
+            }\n\nFunction Description: Create a multi-section surface from multiple\
+            \ contours (multi-section is also called \"Lofting\" or \"Variable Section\"\
+            )\nInput: {\n\"Function\": \"CreateMultiSectionSurface\",\n\"SectionNames\"\
+            : \"\", // Required @Set of multiple section contours, connected by ;.\
+            \ Can also be the currently selected features\n\"TargetGeometricSet\"\
+            : \"\" // Optional @Location where the created feature is to be placed\n\
+            }\n\nFunction Description: Create intersection result of elements\nInput:\
+            \ {\n\"Function\": \"CreateIntersection\",\n\"Element1\": \"\", // Required\
+            \ @Geometric element 1 to be intersected, Can also be the currently selected\
+            \ features\n\"Element2\": \"\", // Required @Geometric element 2 to be\
+            \ intersected, Can also be the currently selected features\n\"ResultName\"\
+            : \"\", // Optional @Name of the result\n\"ParentSetName\": \"\" // Optional\
+            \ @Unique identifier of the parent geometric set to which it belongs\n\
+            }\n\nFunction Description: Create a new point by XYZ coordinate\ninput:\
+            \ {\n\"Function\": \"CreatePointXYZ\",\n\"X\": 0.0, // Required @X-axis\
+            \ coordinate of the point\n\"Y\": 0.0, // Required @Y-axis coordinate\
+            \ of the point\n\"Z\": 0.0, // Required @Z-axis coordinate of the point\n\
+            \"FatherName\": \"\", //Optional @The point's father name\n\"PointName\"\
+            : \"\" //Optional @Name of the new created point\n}\n\nFunction Description:\
+            \ Create a line by two points\ninput: {\n\"Function\": \"CreateLinePointPoint\"\
+            ,\n\"Point1Name\": \"\", //Required @The name of the 1st point,It also\
+            \ can be \"CurrentSelected\"\n\"Point2Name\": \"\" //Required @The name\
+            \ of the 2nd point,It also can be \"CurrentSelected\"\n}\n\nFunction Description:\
+            \ Create a solid box\ninput: {\n\"Function\": \"CreateSolidBox\",\n\"\
+            CenterPoint\": \"\", // Required @center name or XYZ coordinates, e.g.,\
+            \ \"Point1\" or \"(1.5,3.0,5.0)\", can also be the currently selected\
+            \ point\n\"Length\": 10.0, //Required @Box Length\n\"Width\": 10.0, //Required\
+            \ @Box Width\n\"Height\": 10.0 //Required @Box Height\n}\n\nFunction Description:\
+            \ Get Attributes/properties of the reference object\nInput: {\n\"Function\"\
+            : \"GetAttrOfReference\",\n\"ReferenceName\": \"\", // Required @Name\
+            \ of the reference object, can also be the selected node\n\"AttrNames\"\
+            : \"\" // Required @Set of attribute names. For example, to get 3 properties,\
+            \ the format is \"Property1;Property2;Property3\". It can also be \"All\"\
+            , in which case all its properties are obtained\n}\n\nFunction Description:\
+            \ Get Attributes/properties of the instance object\nInput: {\n\"Function\"\
+            : \"GetAttrOfInstance\",\n\"InstanceName\": \"\", // Required @Name of\
+            \ the instance object, can also be the selected node\n\"AttrNames\": \"\
+            \" // Required @Set of attribute names. For example, to get 3 properties,\
+            \ the format is \"Property1;Property2;Property3\". It can also be \"All\"\
+            , in which case all its properties are obtained\n}\n\nFunction Description:\
+            \ Search objects in the database according to attributes/Property. Supported\
+            \ attributes: Name, Version, Description, and other custom attributes,\
+            \ etc. Supports wildcards but not case comparison\nInput: {\n\"Function\"\
+            : \"SearchObjectsFromDatabase\",\n\"PropertyKeyValuePairs\": \"\" // Required\
+            \ @For example, to search by Name ABC and Version A.1, the format is \"\
+            Name:ABC;Version:A.1\"\n}\n\nFunction Description: Attach(Aggregate mount...)\
+            \ a part or assembly to the specified node\nInput: {\n\"Function\": \"\
+            AggregatePart\",\n\"ParentName\": \"\", // Required @Parent object to\
+            \ be attached to\n\"PartRefName\": \"\", // Required @Reference Name of\
+            \ the child part to be attached\n\"PartInsName\": \"\" // Optional @Instance\
+            \ name of the child part after attachment\n}\n\nFunction Description:\
+            \ Create projection drawing view of a model/node\nInput: {\n\"Function\"\
+            : \"CreateProjectionView\",\n\"ProjectionNodeName\": \"\", // Required\
+            \ @Name of the model to be projected, can also be the selected node or\
+            \ RootNode\n\"ProjectionDirection\": \"\" // Required @Projection direction,\
+            \ which can be X+, X-, Y+, Y-, Z+, Z-, etc., or the currently selected\
+            \ projection plane\n}\n\nFunction Description: Move the part to align\
+            \ the axis system /coordinate system of the moving object with that of\
+            \ the fixed object. Note that the moving object and the fixed object cannot\
+            \ be the same\nInput: {\n\"Function\": \"AlignCoordinateSystem\",\n\"\
+            MovingPart\": \"\", // Required @Instance name of the moving object\n\"\
+            MovingAxis\": \"\", // Required @Axis/coordinate system name of the moving\
+            \ object\n\"TargetObject\": \"\", // Required @Instance name of the Target\
+            \ object\n\"TargetAxis\": \"\" // Required @Axis/coordinate system name\
+            \ of the Target object\n}\n\nFunction Description: Move the part/assembly\
+            \ model a certain distance in a certain direction, at least one of XYZ\
+            \ shall not be 0\nInput: {\n\"Function\": \"MoveModelBy\",\n\"PartInstanceName\"\
+            : \"\", // Required @Instance name of the object to be moved\n\"X\": 0.0,\
+            \ // Optional @Moving distance along X\n\"Y\": 0.0, // Optional @Moving\
+            \ distance along Y\n\"Z\": 0.0 // Optional @Moving distance along Z\n\
+            }\n\nFunction Description: Move the part/assembly model to a specific\
+            \ position\nInput: {\n\"Function\": \"MoveModelTo\",\n\"PartInstanceName\"\
+            : \"\", // Required @Instance name of the model to be moved\n\"X\": 0.0,\
+            \ // Required @Target position coordinate along X\n\"Y\": 0.0, // Required\
+            \ @Target position coordinate along Y\n\"Z\": 0.0 // Required @Target\
+            \ position coordinate along Z\n}\n\nFunction Description: Rotate the model\
+            \ around an axis in a certain direction\nInput: {\n\"Function\": \"RotateModel\"\
+            ,\n\"PartInstanceName\": \"\", // Required @Instance name of the object\
+            \ to be rotated\n\"RotationAxis\": \"\", // Required @Rotation axis, which\
+            \ can be X+, X-, Y+, Y-, Z+, Z-, etc., or a custom direction in text form,\
+            \ e.g., (1,1,1)\n\"RotationAngle\": 0.0 // Required @Rotation angle (not\
+            \ radian)\n}\n\nFunction Description: Get all children of an assembly\
+            \ (children include parts and sub-assemblies)\nInput: {\n\"Function\"\
+            : \"GetAllChildren\",\n\"AssemblyReferenceName\": \"\", // Required @Reference\
+            \ name of the assembly, can be the selected node or RootNode\n\"IsRecursive\"\
+            : true // Optional @Whether to get recursively, if not recursive, only\
+            \ direct children are obtained, otherwise all children are obtained, default\
+            \ value is true\n}\n\nFunction Description: Get all parent Occurrences\
+            \ of a part or assembly (i.e., get its path)\nInput: {\n\"Function\":\
+            \ \"GetAllParents\",\n\"CurrentNodeName\": \"\" // Required @Node to get\
+            \ the parent, can be the CurrentSelected node\n}\n\nFunction Description:\
+            \ Rename the children part under an assembly\nInput: {\n\"Function\":\
+            \ \"RenamePartChildren\",\n\"ParentName\": \"\", // Required @Parent node\
+            \ name, can be the currently selected one\n\"NamePrefix\": \"\", // Required\
+            \ @Unified prefix for renaming\n\"StartNumber\": 1, // Optional @Starting\
+            \ value of the number, default value is 1\n\"IsRecursive\": true // Optional\
+            \ @Whether to get all children recursively, default is true\n}\n\nFunction\
+            \ Description: Switch the display style of the model in the window\nInput:\
+            \ {\n\"Function\": \"ChangeDisplayType\",\n\"DisplayType\": 0, // Required\
+            \ @0: Solid Display; 1: Wireframe Display\n\"IsShowEdge\": 1, // Required\
+            \ @1: Show edges; 0: Do not show edges\n\"IsShowHiddenLine\": 0 // Required\
+            \ @0: Do not show hidden lines; 1: Show hidden lines (only valid in wireframe\
+            \ display)\n}\n\nFunction Description: There are multiple parts attached\
+            \ to the assembly, perform balloon annotation for the parts\nInput: {\n\
+            \"Function\": \"AnnotateBalloon\",\n\"AssemblyName\": \"\", // Required\
+            \ @Name of the parent assembly of the parts, can also be the CurrentSelected\
+            \ node or RootNode\n\"IsRecursive\": true, // Optional @Whether to get\
+            \ all parts recursively, default is recursive\n\"StartNumber\": 1 // Optional\
+            \ @Starting integer number, default value is 1\n}\n\nFunction Description:\
+            \ Add a new part to an exist product, which is its father\ninput: {\n\"\
+            Function\": \"AddNewPart\",\n\"Father\": \"\", //Required @Reference title\
+            \ of the parent product\n\"ReferenceName\": \"\", //Optional @Reference\
+            \ title of the new part\n\"InstanceName\": \"\" //Optional @Instance title\
+            \ of the new part\n}\n\nFunction Description: Add a new product to an\
+            \ exist product, which is its father\ninput: {\n\"Function\": \"AddNewProduct\"\
+            ,\n\"Father\": \"\", //Required @Reference title of the parent product\n\
+            \"ReferenceName\": \"\", //Optional @Reference title of the new product\n\
+            \"InstanceName\": \"\" //Optional @Instance title of the new product\n\
+            }\n"
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: false
+      height: 89
+      id: '1764212613353'
+      position:
+        x: 1662.609015807767
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1662.609015807767
+        y: 276.7766966202233
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-146
+            key: ''
+            type: text
+            value: '{{#1764212613353.text#}}'
+          type: json
+        desc: ''
+        headers: FromINLCAD:YES
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP Request
+        type: http-request
+        url: http://{{#1764059660783.userip#}}/chat/000
+        variables: []
+      height: 112
+      id: '1764340115656'
+      position:
+        x: 2374.5927990648884
+        y: 424.9768357865659
+      positionAbsolute:
+        x: 2374.5927990648884
+        y: 424.9768357865659
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 3ee5b95d-9a17-416a-8f45-b34bae426bb6
+            value: ==Warning==
+            varType: string
+            variable_selector:
+            - '1764212613353'
+            - text
+          id: 'true'
+          logical_operator: and
+        - case_id: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+          conditions:
+          - comparison_operator: empty
+            id: 7dfcbf12-9325-441b-8053-912475d9c276
+            value: ''
+            varType: string
+            variable_selector:
+            - '1764059660783'
+            - userip
+          id: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: IF/ELES
+        type: if-else
+      height: 173
+      id: '1764381918581'
+      position:
+        x: 1979.5115367110673
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1979.5115367110673
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764212613353.text#}}'
+        desc: ''
+        selected: false
+        title: Warning
+        type: answer
+        variables: []
+      height: 104
+      id: '1764381942987'
+      position:
+        x: 2374.5927990648884
+        y: 159.71936818123157
+      positionAbsolute:
+        x: 2374.5927990648884
+        y: 159.71936818123157
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764212613353.text#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 104
+      id: '1766111005263'
+      position:
+        x: 2374.5927990648884
+        y: 294.9163440762111
+      positionAbsolute:
+        x: 2374.5927990648884
+        y: 294.9163440762111
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: -1063.5746700696936
+      y: 99.56129844652992
+      zoom: 0.7916074762059029

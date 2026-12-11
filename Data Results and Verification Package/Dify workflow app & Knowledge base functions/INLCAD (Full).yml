@@ -1,0 +1,621 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: INLCAD (Full)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.20@83977f8cbc6ccd4a47c3f8a72c454bc42102b20d5b575a2b124d3ebfe92bb226
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: Hello, I'm INL-CAD, please tell me your modelling requirements
+      now.
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: answer
+      id: 1764340115656-source-answer-target
+      selected: false
+      source: '1764340115656'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1764212613353-source-1764381918581-target
+      selected: false
+      source: '1764212613353'
+      sourceHandle: source
+      target: '1764381918581'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1764381918581-false-1764340115656-target
+      source: '1764381918581'
+      sourceHandle: 'false'
+      target: '1764340115656'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1764381918581-7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e-1766111005263-target
+      source: '1764381918581'
+      sourceHandle: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+      target: '1766111005263'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1764208293473-source-1764212613353-target
+      source: '1764208293473'
+      sourceHandle: source
+      target: '1764212613353'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1764381918581-true-1764381942987-target
+      source: '1764381918581'
+      sourceHandle: 'true'
+      target: '1764381942987'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1764059660783-source-1789566374358-target
+      source: '1764059660783'
+      sourceHandle: source
+      target: '1789566374358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1789566374358-true-1766112117451-target
+      source: '1789566374358'
+      sourceHandle: 'true'
+      target: '1766112117451'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1766112117451-source-1789566782684-target
+      source: '1766112117451'
+      sourceHandle: source
+      target: '1789566782684'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: template-transform
+      id: 1789566782684-source-1789568436631-target
+      source: '1789566782684'
+      sourceHandle: source
+      target: '1789568436631'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: knowledge-retrieval
+      id: 1789568436631-source-1764208293473-target
+      source: '1789568436631'
+      sourceHandle: source
+      target: '1764208293473'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1789566374358-false-1789568436631-target
+      source: '1789566374358'
+      sourceHandle: 'false'
+      target: '1789568436631'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - hide: true
+          label: userip
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: userip
+      height: 89
+      id: '1764059660783'
+      position:
+        x: 414.0824775961936
+        y: 282
+      positionAbsolute:
+        x: 414.0824775961936
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764340115656.body#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 104
+      id: answer
+      position:
+        x: 3245.2924464338566
+        y: 424.9768357865659
+      positionAbsolute:
+        x: 3245.2924464338566
+        y: 424.9768357865659
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - z6zPi/ryLo6Zv3oahJr5M0hvluDysUmn07Z+ae0ibGKuhNMGhcZ0KR0fE13McBUi
+        - xCjSvFyQeUFvS24wIDjrevNe59qDeD7GSVrsMT9hHLFHgTK+y204F5PH6NPSUYla
+        - eAze4A0vqDupvrjC8LxuiXuQYmTQKZPcspHgyTrWqQscXB7PaVYhM7Rxn/TOp3UO
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank-v2
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-v4
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 1
+        query_variable_selector:
+        - '1789568436631'
+        - output
+        retrieval_mode: multiple
+        selected: true
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 91
+      id: '1764208293473'
+      position:
+        x: 2086.293401697504
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 2086.293401697504
+        y: 276.7766966202233
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1764208293473'
+          - result
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 20
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 5fe48d33-6adb-4a30-9b26-3a2f7918dc3a
+          role: system
+          text: '你是自然语言转换为CAD指令的中介者，职责是从{{#1789568436631.output#}}中提取信息，匹配 {{#context#}}中的相应的一个函数。只输出JSON或英文提示信息：
+
+            1. 模型对象一般为零件、装配、特征、参数、当前所选节点、当前所选模型、根节点、等。如果用户对某个对象未指明类型，你要显示以“##Warning##”开头的提示，让用户明确输入对象的类别。如果均匹配不上，显示以“##Warning##”开头的暂不支持提示。如果可以匹配上，锁定JSON结构（不要修改JSON中的函数名和属性名）。如果当前匹配的函数与前一个不同，不要通过引用上下文进行推断；
+
+            2. 从{{#1789568436631.output#}}中提取JSON元素所对应的值
+
+            2.1. 对于与模型类相关的输入参数，将“Selected XXX” 、“current XXX”、、“当前节点”、“选中的“等术语映射到“CurrentSelected”，作为用户指定的模型输入。
+
+            2.2. 对于数值参数，提取数字，不包括单位（这些值必须真实，例如直径为非负，RGB值范围为[0255]。如果不规则，显示以“##Warning##”开头的提示）。
+
+            2.3. 对于optional参数，如果用户未提及，则将其留空；对于obligatory参数，若用户未指定值，则显示以“##Warning##”开头的提示；
+
+            3.  若无任何警告，则输出纯JSON。
+
+            4. Wire Harness是电气中线束的通用术语，不应被理解为输入。'
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: false
+      height: 89
+      id: '1764212613353'
+      position:
+        x: 2380.083004491275
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 2380.083004491275
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-146
+            key: ''
+            type: text
+            value: '{{#1764212613353.text#}}'
+          type: json
+        desc: ''
+        headers: FromINLCAD:YES
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP Request
+        type: http-request
+        url: http://{{#1764059660783.userip#}}/chat/000
+        variables: []
+      height: 112
+      id: '1764340115656'
+      position:
+        x: 2974.5927990648884
+        y: 424.9768357865659
+      positionAbsolute:
+        x: 2974.5927990648884
+        y: 424.9768357865659
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 3ee5b95d-9a17-416a-8f45-b34bae426bb6
+            value: '##Warning##'
+            varType: string
+            variable_selector:
+            - '1764212613353'
+            - text
+          id: 'true'
+          logical_operator: and
+        - case_id: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+          conditions:
+          - comparison_operator: empty
+            id: 7dfcbf12-9325-441b-8053-912475d9c276
+            value: ''
+            varType: string
+            variable_selector:
+            - '1764059660783'
+            - userip
+          id: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: IF/ELES
+        type: if-else
+      height: 173
+      id: '1764381918581'
+      position:
+        x: 2661.377172944355
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 2661.377172944355
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764212613353.text#}}'
+        desc: ''
+        selected: false
+        title: Warning
+        type: answer
+        variables: []
+      height: 104
+      id: '1764381942987'
+      position:
+        x: 2974.5927990648884
+        y: 159.71936818123157
+      positionAbsolute:
+        x: 2974.5927990648884
+        y: 159.71936818123157
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764212613353.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 104
+      id: '1766111005263'
+      position:
+        x: 2974.5927990648884
+        y: 294.9163440762111
+      positionAbsolute:
+        x: 2974.5927990648884
+        y: 294.9163440762111
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: f3daeaff-4692-4876-bd3b-950172d5edc8
+          role: system
+          text: 你从{{#sys.query#}}提取用户的CAD建模请求。如果用户提供图像或文档，请将它们也添加到提取的信息中。你不要添加其他建议或开场白；建模处理会在后续步骤完成，你不要做建模处理。
+        - id: 0119a596-72fd-41b2-93c7-d770750e4f8f
+          role: user
+          text: 你从{{#sys.query#}}提取用户的CAD建模请求。如果用户提供图像或文档，请将它们也添加到提取的信息中。你不要添加其他建议或开场白；建模处理会在后续步骤完成，你不要做建模处理。
+        selected: false
+        title: Multimodal Info
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: low
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 89
+      id: '1766112117451'
+      position:
+        x: 1092.0017401065875
+        y: 176.7247229641575
+      positionAbsolute:
+        x: 1092.0017401065875
+        y: 176.7247229641575
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: f5e16750-9615-4ce8-96cd-0afd5d04d28c
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: Check multimodal
+        type: if-else
+      height: 125
+      id: '1789566374358'
+      position:
+        x: 739.756420980855
+        y: 282
+      positionAbsolute:
+        x: 739.756420980855
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1766112117451'
+          - text
+      height: 106
+      id: '1789566782684'
+      position:
+        x: 1408.713015550795
+        y: 176.7247229641575
+      positionAbsolute:
+        x: 1408.713015550795
+        y: 176.7247229641575
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        selected: false
+        template: "{{ query }}\r\n\r\n{{ Multimodal_Info }}"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1766112117451'
+          - text
+          value_type: string
+          variable: Multimodal_Info
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 53
+      id: '1789568436631'
+      position:
+        x: 1770.041060745158
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1770.041060745158
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: -1643.7079761011355
+      y: 106.81959419833703
+      zoom: 0.6597539553864477

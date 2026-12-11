@@ -1,0 +1,446 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: INLCAD (without multimodal)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.20@83977f8cbc6ccd4a47c3f8a72c454bc42102b20d5b575a2b124d3ebfe92bb226
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: Hello, I'm INL-CAD, please tell me your modelling requirements
+      now.
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: answer
+      id: 1764340115656-source-answer-target
+      selected: false
+      source: '1764340115656'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1764212613353-source-1764381918581-target
+      selected: false
+      source: '1764212613353'
+      sourceHandle: source
+      target: '1764381918581'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1764381918581-false-1764340115656-target
+      source: '1764381918581'
+      sourceHandle: 'false'
+      target: '1764340115656'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1764381918581-7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e-1766111005263-target
+      source: '1764381918581'
+      sourceHandle: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+      target: '1766111005263'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1764208293473-source-1764212613353-target
+      source: '1764208293473'
+      sourceHandle: source
+      target: '1764212613353'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1764381918581-true-1764381942987-target
+      source: '1764381918581'
+      sourceHandle: 'true'
+      target: '1764381942987'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1764059660783-source-1764208293473-target
+      source: '1764059660783'
+      sourceHandle: source
+      target: '1764208293473'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - hide: true
+          label: userip
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: userip
+      height: 89
+      id: '1764059660783'
+      position:
+        x: 741.2288371139434
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 741.2288371139434
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764340115656.body#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 104
+      id: answer
+      position:
+        x: 2345.2924464338566
+        y: 424.9768357865659
+      positionAbsolute:
+        x: 2345.2924464338566
+        y: 424.9768357865659
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids:
+        - z6zPi/ryLo6Zv3oahJr5M0hvluDysUmn07Z+ae0ibGKuhNMGhcZ0KR0fE13McBUi
+        - xCjSvFyQeUFvS24wIDjrevNe59qDeD7GSVrsMT9hHLFHgTK+y204F5PH6NPSUYla
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank-v2
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-v4
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 1
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 91
+      id: '1764208293473'
+      position:
+        x: 1043.333528272504
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1043.333528272504
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1764208293473'
+          - result
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 20
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 5fe48d33-6adb-4a30-9b26-3a2f7918dc3a
+          role: system
+          text: 'You are the mediator for converting natural language into CAD commands,
+            responsible for extracting information from {{#sys.query#}} and matching
+            it to the corresponding functions in {{#context#}}. Output only JSON or
+            warning prompts:
+
+            The model objects typically include parts, assemblies, features, parameters,
+            currently selected nodes, currently selected models, root nodes, etc.
+            If the user does not specify the type of an object, display a warning
+            prompt starting with "##Warning##" to require the user to explicitly input
+            the object category. If no matches are found, show a "##Warning##" prompt
+            indicating temporary unsupported status. If a match is found, lock the
+            JSON structure (do not modify function names or property names in the
+            JSON). If the currently matched function differs from the previous one,
+            do not infer through contextual references;
+
+            Extract the values corresponding to the JSON elements from {{#sys.query#}}
+
+            2.1.  For input parameters related to model classes, map terms such as
+            "this xxx", "these xxx", "selected xxx", "current xxx", "current node"
+            and "selected" to "CurrentSelected" as user-specified model inputs; Map
+            terms such as "the one just now", "previous one", "last one", etc. to
+            "LAST".
+
+            2.2.  For numerical parameters, extract the digits, excluding units (these
+            values must be valid, such as non-negative diameters and RGB values within
+            the range [0-255]. If irregular, display a warning starting with "##Warning##").
+
+            2.3.  For optional parameters, leave them blank if the user does not mention
+            them; for mandatory parameters, display a warning message starting with
+            "##Warning##" if the user does not specify a value;
+
+            3. If there are no warnings, output pure JSON.
+
+            4. Wire Harness is the general term for electrical wiring harnesses and
+            should not be interpreted as input.'
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: false
+      height: 89
+      id: '1764212613353'
+      position:
+        x: 1362.609015807767
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1362.609015807767
+        y: 276.7766966202233
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-146
+            key: ''
+            type: text
+            value: '{{#1764212613353.text#}}'
+          type: json
+        desc: ''
+        headers: FromINLCAD:YES
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP Request
+        type: http-request
+        url: http://{{#1764059660783.userip#}}/chat/000
+        variables: []
+      height: 112
+      id: '1764340115656'
+      position:
+        x: 2074.5927990648884
+        y: 424.9768357865659
+      positionAbsolute:
+        x: 2074.5927990648884
+        y: 424.9768357865659
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 3ee5b95d-9a17-416a-8f45-b34bae426bb6
+            value: ==Warning==
+            varType: string
+            variable_selector:
+            - '1764212613353'
+            - text
+          id: 'true'
+          logical_operator: and
+        - case_id: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+          conditions:
+          - comparison_operator: empty
+            id: 7dfcbf12-9325-441b-8053-912475d9c276
+            value: ''
+            varType: string
+            variable_selector:
+            - '1764059660783'
+            - userip
+          id: 7ec8d33b-5b8c-4e74-a88a-dc4de3c12a1e
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: IF/ELES
+        type: if-else
+      height: 173
+      id: '1764381918581'
+      position:
+        x: 1679.5115367110673
+        y: 276.7766966202233
+      positionAbsolute:
+        x: 1679.5115367110673
+        y: 276.7766966202233
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764212613353.text#}}'
+        desc: ''
+        selected: false
+        title: Warning
+        type: answer
+        variables: []
+      height: 104
+      id: '1764381942987'
+      position:
+        x: 2074.5927990648884
+        y: 159.71936818123157
+      positionAbsolute:
+        x: 2074.5927990648884
+        y: 159.71936818123157
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        answer: '{{#1764212613353.text#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 104
+      id: '1766111005263'
+      position:
+        x: 2074.5927990648884
+        y: 294.9163440762111
+      positionAbsolute:
+        x: 2074.5927990648884
+        y: 294.9163440762111
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: -678.9203268142226
+      y: 117.32733207764028
+      zoom: 0.7916074762059029
